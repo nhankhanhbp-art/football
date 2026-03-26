@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Football Insight</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: #222;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            margin: 0;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #detail {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚽ Football Insight</h1>
+    <p>Nhận định & Tin tức bóng đá</p>
+</header>
+
+<nav>
+    <a href="#" onclick="showHome()">Trang chủ</a>
+    <a href="#" onclick="showPredict()">Nhận định</a>
+</nav>
+
+<div class="container">
+
+    <!-- Trang chủ -->
+    <div id="home">
+        <div class="card">
+            <h3>🔥 MU vs Liverpool</h3>
+            <p>Trận đấu tâm điểm Ngoại hạng Anh cuối tuần này...</p>
+            <button class="btn" onclick="showDetail()">Xem chi tiết</button>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Real Madrid phong độ cao</h3>
+            <p>Chuỗi thắng liên tiếp giúp họ dẫn đầu...</p>
+        </div>
+    </div>
+
+    <!-- Chi tiết -->
+    <div id="detail">
+        <div class="card">
+            <h2>MU vs Liverpool</h2>
+            <p><b>Phân tích:</b></p>
+            <p>MU đang có phong độ không ổn định, trong khi Liverpool chơi rất tốt...</p>
+
+            <p><b>Dự đoán:</b> Liverpool thắng 2-1</p>
+
+            <button class="btn" onclick="showHome()">Quay lại</button>
+        </div>
+    </div>
+
+    <!-- Nhận định -->
+    <div id="predict" style="display:none;">
+        <div class="card">
+            <h3>🔮 Dự đoán trận đấu</h3>
+
+            <input type="text" id="team1" placeholder="Đội 1">
+            <input type="text" id="team2" placeholder="Đội 2">
+            <br><br>
+
+            <button class="btn" onclick="predict()">Dự đoán</button>
+
+            <p id="result"></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showHome() {
+    document.getElementById("home").style.display = "block";
+    document.getElementById("detail").style.display = "none";
+    document.getElementById("predict").style.display = "none";
+}
+
+function showDetail() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("detail").style.display = "block";
+}
+
+function showPredict() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("detail").style.display = "none";
+    document.getElementById("predict").style.display = "block";
+}
+
+function predict() {
+    let team1 = document.getElementById("team1").value;
+    let team2 = document.getElementById("team2").value;
+
+    if(team1 === "" || team2 === "") {
+        alert("Nhập đủ 2 đội!");
+        return;
+    }
+
+    let score1 = Math.floor(Math.random() * 4);
+    let score2 = Math.floor(Math.random() * 4);
+
+    document.getElementById("result").innerText =
+        team1 + " " + score1 + " - " + score2 + " " + team2;
+}
+</script>
+
+</body>
+</html>
